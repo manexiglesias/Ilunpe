@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilunpe Taberna — Ordizia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EF;
+    --beige:#F1E6D3;
+    --beige-line:#E2D0B0;
+    --wood-mid:#8B5E34;
+    --wood-dark:#5C3A21;
+    --wood-gold:#C9A467;
+    --ink:#2B2420;
+    --ink-soft:#5A5048;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight:700;
+    color:var(--wood-dark);
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,239,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--beige-line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1100px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    height:48px;width:auto;
+    object-fit:contain;
+    flex-shrink:0;
+  }
+  .brand-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--wood-dark);letter-spacing:0.5px;}
+  .brand-sub{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{
+    font-size:0.92rem;color:var(--ink-soft);font-weight:600;
+    position:relative;padding:4px 0;
+    transition:color .2s;
+  }
+  nav.links a:hover{color:var(--wood-dark);}
+  nav.links a::after{
+    content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;
+    background:var(--wood-gold);transition:width .25s;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--wood-gold);color:var(--wood-dark)!important;
+    padding:10px 20px;border-radius:4px;font-size:0.88rem!important;
+    font-weight:700;
+    box-shadow:0 2px 8px rgba(201,164,103,0.35);
+  }
+  .nav-cta:hover{background:#DDBB80;color:var(--wood-dark)!important;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--wood-dark);margin:5px 0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 24px 70px;
+    text-align:center;
+    overflow:hidden;
+    color:var(--cream);
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-size:cover;
+    background-position:center 60%;
+    z-index:0;
+  }
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(180deg, rgba(20,15,12,0.72) 0%, rgba(20,15,12,0.82) 50%, rgba(20,15,12,0.93) 100%);
+  }
+  .hero > *:not(.hero-bg):not(.hero-overlay){position:relative;z-index:2;}
+  .hero::before, .hero::after{
+    content:'';position:absolute;left:0;right:0;height:14px;z-index:3;
+    background-image:repeating-linear-gradient(90deg, var(--wood-gold) 0 18px, transparent 18px 36px);
+    opacity:0.6;
+  }
+  .hero::before{top:0;}
+  .hero::after{bottom:0;}
+  .hero-eyebrow{
+    display:inline-block;font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;
+    color:var(--wood-gold);font-weight:700;margin-bottom:18px;
+    text-shadow:0 2px 8px rgba(0,0,0,0.5);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.05;
+    margin-bottom:18px;
+    color:var(--cream);
+    text-shadow:0 3px 16px rgba(0,0,0,0.55);
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--wood-gold);
+  }
+  .hero p.tagline{
+    max-width:560px;margin:0 auto 36px;
+    font-size:1.1rem;color:#F0E6D2;
+    text-shadow:0 2px 10px rgba(0,0,0,0.6);
+  }
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 32px;border-radius:4px;
+    font-weight:700;font-size:0.95rem;letter-spacing:0.3px;
+    cursor:pointer;border:none;transition:all .2s;
+  }
+  .btn-primary{background:var(--wood-gold);color:var(--wood-dark);box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+  .btn-primary:hover{background:#DDBB80;transform:translateY(-2px);}
+  .btn-outline{background:rgba(0,0,0,0.2);color:var(--cream);border:2px solid var(--cream);}
+  .btn-outline:hover{background:var(--cream);color:var(--wood-dark);}
+
+  .hero-info{
+    display:flex;gap:38px;justify-content:center;flex-wrap:wrap;
+    margin-top:54px;padding-top:34px;border-top:1px solid rgba(255,255,255,0.25);
+    max-width:700px;margin-left:auto;margin-right:auto;
+  }
+  .hero-info-item{font-size:0.88rem;color:#EAE0CC;text-shadow:0 2px 8px rgba(0,0,0,0.55);}
+  .hero-info-item strong{display:block;color:var(--cream);font-family:'Playfair Display',serif;font-size:1.0rem;margin-bottom:2px;}
+
+  /* ---------- SECTION TITLES ---------- */
+  .section{padding:80px 24px;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .section-eyebrow{
+    font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;
+    color:var(--wood-mid);font-weight:700;margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;}
+  .divider{
+    width:60px;height:3px;background:var(--wood-gold);margin:18px auto 0;border-radius:2px;
+  }
+
+  /* ---------- CARTA ---------- */
+  .carta-bg{background:var(--beige);}
+  .carta-tabs{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;
+  }
+  .carta-tab{
+    padding:9px 20px;border-radius:30px;border:1.5px solid var(--wood-mid);
+    background:transparent;color:var(--wood-dark);font-weight:600;font-size:0.88rem;
+    cursor:pointer;transition:all .2s;
+  }
+  .carta-tab.active, .carta-tab:hover{background:var(--wood-dark);color:var(--cream);border-color:var(--wood-dark);}
+
+  .carta-group{margin-bottom:18px;}
+  .carta-group-title{
+    display:flex;align-items:center;gap:16px;margin-bottom:28px;
+  }
+  .carta-group-title h3{font-size:1.5rem;white-space:nowrap;}
+  .carta-group-title .line{flex:1;height:1px;background:var(--beige-line);}
+  .carta-group-title .euskera{font-size:0.85rem;color:var(--ink-soft);font-style:italic;font-weight:400;white-space:nowrap;}
+
+  .dish-grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:20px;margin-bottom:56px;
+  }
+  .dish-card{
+    background:var(--white);border-radius:10px;overflow:hidden;
+    box-shadow:0 2px 10px rgba(92,58,33,0.07);
+    border:1px solid var(--beige-line);
+    display:flex;flex-direction:column;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .dish-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(92,58,33,0.15);}
+  .dish-photo{
+    width:100%;max-height:280px;height:auto;object-fit:contain;background:var(--beige);padding:6px;display:block;
+  }
+  .dish-photo-placeholder{
+    width:100%;aspect-ratio:4/3;background:
+      repeating-linear-gradient(135deg, var(--beige) 0 10px, #ECE0C8 10px 20px);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--wood-mid);font-size:0.75rem;font-weight:600;text-align:center;padding:10px;
+  }
+  .dish-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;}
+  .dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;}
+  .dish-name{font-weight:700;color:var(--ink);font-size:1.0rem;line-height:1.3;}
+  .dish-num{
+    flex-shrink:0;width:24px;height:24px;border-radius:50%;
+    background:var(--wood-dark);color:var(--wood-gold);
+    font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .dish-ing{font-size:0.83rem;color:var(--ink-soft);flex:1;margin-bottom:10px;}
+  .dish-price{
+    font-family:'Playfair Display',serif;font-weight:700;color:var(--wood-mid);font-size:1.15rem;
+    align-self:flex-start;
+  }
+
+  /* ---------- PINTXOPOTE ---------- */
+  .pintxo-bg{
+    background:var(--wood-dark);
+    position:relative;
+    overflow:hidden;
+  }
+  .pintxo-bg::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(201,164,103,0.18), transparent 50%);
+    pointer-events:none;
+  }
+  .pintxo-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;
+    position:relative;
+  }
+  .pintxo-content .section-eyebrow{color:var(--wood-gold);}
+  .pintxo-content h2{color:var(--cream);font-size:clamp(2.2rem,4vw,3rem);margin-bottom:20px;}
+  .pintxo-when{
+    display:flex;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap;
+  }
+  .pintxo-day{
+    background:var(--wood-gold);color:var(--wood-dark);font-weight:800;
+    padding:8px 18px;border-radius:30px;font-size:0.95rem;letter-spacing:0.3px;
+  }
+  .pintxo-hours{
+    font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--cream);
+  }
+  .pintxo-content p{color:#D8C8AE;margin-bottom:26px;max-width:440px;}
+  .pintxo-photos{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .pintxo-photos img{border-radius:10px;aspect-ratio:1;object-fit:cover;}
+  .pintxo-placeholder{
+    grid-column:1/3;aspect-ratio:16/9;border-radius:10px;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 12px, rgba(255,255,255,0.07) 12px 24px);
+    border:1px dashed rgba(201,164,103,0.4);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--wood-gold);text-align:center;font-size:0.9rem;font-weight:600;
+  }
+
+  /* ---------- PEDIDOS ---------- */
+  .order-tabs{
+    display:flex;gap:10px;justify-content:center;margin-bottom:40px;
+  }
+  .order-tab{
+    padding:10px 24px;border-radius:30px;border:1.5px solid var(--wood-mid);
+    background:transparent;color:var(--wood-dark);font-weight:600;font-size:0.9rem;
+    cursor:pointer;transition:all .2s;
+  }
+  .order-tab.active{background:var(--wood-dark);color:var(--cream);border-color:var(--wood-dark);}
+
+  .order-step{display:none;}
+  .order-step.active{display:block;animation:fadeIn .3s ease;}
+
+  .order-menu-layout{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:start;
+  }
+  .order-cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .order-cat-tabs button{
+    padding:7px 16px;border-radius:20px;border:1px solid var(--beige-line);
+    background:var(--white);color:var(--ink-soft);font-size:0.8rem;font-weight:600;cursor:pointer;
+  }
+  .order-cat-tabs button.active{background:var(--wood-mid);color:var(--cream);border-color:var(--wood-mid);}
+
+  .order-dish-list{
+    background:var(--white);border:1px solid var(--beige-line);border-radius:12px;
+    max-height:520px;overflow-y:auto;
+  }
+  .order-dish-row{
+    display:flex;align-items:center;gap:14px;padding:14px 18px;
+    border-bottom:1px solid var(--beige-line);
+  }
+  .order-dish-row:last-child{border-bottom:none;}
+  .order-dish-row-photo{
+    width:54px;height:54px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--beige);
+  }
+  .order-dish-row-info{flex:1;min-width:0;}
+  .order-dish-row-name{font-weight:700;font-size:0.92rem;color:var(--ink);}
+  .order-dish-row-price{font-size:0.84rem;color:var(--wood-mid);font-weight:700;}
+  .order-add-btn{
+    flex-shrink:0;width:34px;height:34px;border-radius:50%;border:none;
+    background:var(--wood-dark);color:var(--cream);font-size:1.2rem;font-weight:700;cursor:pointer;
+  }
+  .order-add-btn:hover{background:var(--wood-mid);}
+
+  .order-cart{
+    background:var(--white);border:1px solid var(--beige-line);border-radius:12px;
+    padding:22px;position:sticky;top:90px;
+  }
+  .order-cart h3{font-size:1.15rem;margin-bottom:14px;}
+  .cart-items{max-height:320px;overflow-y:auto;margin-bottom:6px;}
+  .cart-empty{color:var(--ink-soft);font-size:0.85rem;text-align:center;padding:20px 0;}
+  .cart-row{
+    display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--beige-line);
+  }
+  .cart-row-name{flex:1;font-size:0.86rem;color:var(--ink);}
+  .cart-row-qty{display:flex;align-items:center;gap:6px;}
+  .cart-row-qty button{
+    width:22px;height:22px;border-radius:50%;border:1px solid var(--wood-mid);background:var(--cream);
+    color:var(--wood-dark);font-size:0.85rem;cursor:pointer;line-height:1;
+  }
+  .cart-row-qty span{font-size:0.85rem;font-weight:700;min-width:14px;text-align:center;}
+  .cart-row-price{font-size:0.86rem;font-weight:700;color:var(--wood-mid);min-width:55px;text-align:right;}
+  .cart-total-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:14px;margin-top:6px;border-top:2px solid var(--beige-line);
+    font-family:'Playfair Display',serif;color:var(--wood-dark);font-size:1.15rem;
+  }
+
+  .select-input{
+    width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid var(--beige-line);
+    font-family:inherit;font-size:0.92rem;background:var(--cream);color:var(--ink);
+  }
+
+  .stripe-mock{
+    background:var(--beige);border-radius:10px;padding:18px;margin-bottom:6px;
+  }
+  .stripe-mock-header{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+    font-size:0.85rem;color:var(--ink-soft);font-weight:600;
+  }
+  .stripe-badge{
+    background:#635BFF;color:#fff;padding:3px 10px;border-radius:5px;font-size:0.78rem;font-weight:700;font-style:italic;
+  }
+  .stripe-disclaimer{font-size:0.76rem;color:var(--ink-soft);text-align:center;margin-top:8px;}
+
+  .order-status-box{
+    margin:18px 0;padding:14px 18px;border-radius:10px;font-weight:700;font-size:0.95rem;
+  }
+  .order-status-box.pending{background:#F3E6C8;color:#8A6A1F;}
+  .order-status-box.accepted{background:#D9ECD9;color:#2C6B2F;}
+  .order-status-box.rejected{background:#F4DAD6;color:#A33B2A;}
+  .order-status-box.ready{background:var(--wood-dark);color:var(--wood-gold);}
+
+  /* ---------- RESERVAS ---------- */
+  .reserva-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;
+  }
+  .reserva-info h3{font-size:1.6rem;margin-bottom:14px;}
+  .reserva-info p{color:var(--ink-soft);margin-bottom:24px;}
+  .reserva-feature{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+  .reserva-feature-icon{
+    width:38px;height:38px;border-radius:50%;background:var(--beige);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    color:var(--wood-mid);font-size:1.1rem;border:1px solid var(--beige-line);
+  }
+  .reserva-feature-text strong{display:block;color:var(--wood-dark);font-size:0.95rem;margin-bottom:2px;}
+  .reserva-feature-text span{font-size:0.86rem;color:var(--ink-soft);}
+
+  .booking-card{
+    background:var(--white);border:1px solid var(--beige-line);border-radius:14px;
+    padding:30px;box-shadow:0 8px 30px rgba(92,58,33,0.1);
+  }
+  .booking-step{display:none;}
+  .booking-step.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .field-label{font-size:0.82rem;font-weight:700;color:var(--wood-dark);margin-bottom:8px;display:block;letter-spacing:0.3px;}
+  .pax-selector{display:flex;align-items:center;gap:18px;justify-content:center;margin-bottom:26px;background:var(--beige);padding:14px;border-radius:10px;}
+  .pax-btn{
+    width:38px;height:38px;border-radius:50%;border:1.5px solid var(--wood-mid);background:var(--white);
+    color:var(--wood-dark);font-size:1.2rem;font-weight:700;cursor:pointer;
+  }
+  .pax-btn:hover{background:var(--wood-dark);color:var(--cream);}
+  .pax-count{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--wood-dark);min-width:70px;text-align:center;}
+  .pax-count span{font-size:0.7rem;display:block;color:var(--ink-soft);font-family:'Source Sans Pro',sans-serif;}
+
+  .calendar{margin-bottom:24px;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .cal-head button{
+    background:var(--beige);border:none;width:32px;height:32px;border-radius:50%;
+    color:var(--wood-dark);font-size:1rem;cursor:pointer;font-weight:700;
+  }
+  .cal-head button:hover{background:var(--wood-gold);color:var(--white);}
+  .cal-head .cal-title{font-family:'Playfair Display',serif;font-weight:700;color:var(--wood-dark);text-transform:capitalize;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;}
+  .cal-dow{font-size:0.7rem;color:var(--ink-soft);font-weight:700;padding-bottom:4px;}
+  .cal-dow:first-child{color:#A33B2A;}
+  .cal-day.monday{color:#C9B09A;background:rgba(163,59,42,0.06);cursor:not-allowed;text-decoration:line-through;}
+  .cal-day.monday.disabled{color:#C9B09A;}
+  .cal-day{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    border-radius:8px;font-size:0.86rem;cursor:pointer;color:var(--ink);
+    border:1px solid transparent;
+  }
+  .cal-day.empty{cursor:default;}
+  .cal-day.disabled{color:#C9C0B2;cursor:not-allowed;text-decoration:line-through;}
+  .cal-day.available:hover{border-color:var(--wood-mid);background:var(--beige);}
+  .cal-day.selected{background:var(--wood-dark);color:var(--cream);font-weight:700;}
+  .cal-day.today{border-color:var(--wood-gold);font-weight:700;}
+
+  .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px;}
+  .time-slot{
+    padding:10px 6px;text-align:center;border-radius:8px;border:1.5px solid var(--beige-line);
+    font-size:0.86rem;cursor:pointer;color:var(--ink);background:var(--cream);
+  }
+  .time-slot:hover{border-color:var(--wood-mid);}
+  .time-slot.selected{background:var(--wood-dark);color:var(--cream);border-color:var(--wood-dark);}
+  .time-slot.full{opacity:0.4;cursor:not-allowed;text-decoration:line-through;}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+  .form-grid.full{grid-template-columns:1fr;}
+  input[type=text], input[type=tel], input[type=email], textarea{
+    width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid var(--beige-line);
+    font-family:inherit;font-size:0.92rem;background:var(--cream);color:var(--ink);
+  }
+  input:focus, textarea:focus{outline:none;border-color:var(--wood-mid);}
+  textarea{resize:vertical;min-height:70px;}
+
+  .booking-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;}
+  .summary-box{
+    background:var(--beige);border-radius:10px;padding:18px 20px;margin-bottom:22px;
+  }
+  .summary-row{display:flex;justify-content:space-between;font-size:0.9rem;padding:5px 0;color:var(--ink-soft);}
+  .summary-row strong{color:var(--wood-dark);}
+
+  .confirm-icon{
+    width:64px;height:64px;border-radius:50%;background:var(--wood-dark);color:var(--wood-gold);
+    display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 18px;
+  }
+  .confirm-box{text-align:center;}
+  .confirm-box h3{font-size:1.5rem;margin-bottom:10px;}
+  .confirm-code{
+    display:inline-block;background:var(--beige);padding:8px 18px;border-radius:6px;
+    font-family:'Playfair Display',serif;font-weight:700;color:var(--wood-dark);
+    letter-spacing:1px;margin:14px 0;
+  }
+  .booking-error{color:#A33B2A;font-size:0.85rem;margin-top:6px;display:none;}
+
+  /* ---------- ABOUT / GALERIA ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;}
+  .about-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .about-photos img{border-radius:10px;aspect-ratio:1;object-fit:cover;}
+  .about-photos img:first-child{grid-column:1/3;aspect-ratio:16/9;}
+  .about-placeholder{
+    grid-column:1/3;aspect-ratio:16/9;border-radius:10px;
+    background:repeating-linear-gradient(135deg, var(--beige) 0 12px, #ECE0C8 12px 24px);
+    border:1px dashed var(--wood-mid);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--wood-mid);text-align:center;font-size:0.9rem;font-weight:600;
+  }
+
+  /* ---------- CONTACTO / FOOTER ---------- */
+  .contact-bg{
+    background:var(--wood-dark);color:var(--cream);
+  }
+  .contact-bg .section-eyebrow{color:var(--wood-gold);}
+  .contact-bg h2{color:var(--cream);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;}
+  .contact-item{display:flex;gap:16px;margin-bottom:26px;align-items:flex-start;}
+  .contact-item-icon{
+    width:42px;height:42px;border-radius:50%;background:rgba(201,164,103,0.15);
+    display:flex;align-items:center;justify-content:center;color:var(--wood-gold);
+    flex-shrink:0;font-size:1.1rem;border:1px solid rgba(201,164,103,0.3);
+  }
+  .contact-item strong{display:block;margin-bottom:3px;color:var(--cream);}
+  .contact-item span, .contact-item a{color:#D8C8AE;font-size:0.92rem;}
+  .schedule-table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+  .schedule-table td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.1);color:#D8C8AE;}
+  .schedule-table td:last-child{text-align:right;font-weight:600;color:var(--cream);}
+  .schedule-table tr.closed td:last-child{color:#B08968;}
+
+  footer{
+    background:#3E2615;color:#B89A78;text-align:center;padding:26px 24px;font-size:0.82rem;
+  }
+
+  @media (max-width:860px){
+    nav.links{position:fixed;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;
+      padding:20px;gap:18px;border-bottom:1px solid var(--beige-line);
+      transform:translateY(-150%);transition:transform .3s;box-shadow:0 10px 20px rgba(0,0,0,0.08);}
+    nav.links.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    .reserva-wrap, .about-grid, .contact-grid, .pintxo-grid, .order-menu-layout{grid-template-columns:1fr;}
+    .order-cart{position:static;}
+    .about-photos img:first-child{grid-column:1/3;}
+    .form-grid{grid-template-columns:1fr;}
+    .time-grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<div id="closedModeBanner" style="display:none;background:#A33B2A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:0.88rem;">
+  ⏸ Ahora mismo no aceptamos nuevas reservas ni pedidos online. Llámanos al 943 88 41 65.
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img class="brand-mark" id="brandLogo" alt="Ilunpe Kafetegia">
+      <div>
+        <div class="brand-name">Ilunpe</div>
+        <div class="brand-sub">Taberna</div>
+      </div>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#inicio" onclick="closeMenu()">Inicio</a>
+      <a href="#carta" onclick="closeMenu()">Carta</a>
+      <a href="#pedidos" onclick="closeMenu()">Pide tu comida</a>
+      <a href="#pintxopote" onclick="closeMenu()">Pintxopote</a>
+      <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+      <a href="#contacto" onclick="closeMenu()">Contacto</a>
+      <a href="#reservas" class="nav-cta" onclick="closeMenu()">Reservar mesa</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap">
+    <span class="hero-eyebrow">Garagartza Plaza, 1 · Ordizia</span>
+    <h1>Buena mesa,<br><em>buena compañía.</em></h1>
+    <p class="tagline">Pintxos, platos combinados, hamburguesas y mucho más en el corazón de Ordizia. Un rincón cálido donde la madera y la buena cocina se encuentran.</p>
+    <div class="hero-actions">
+      <a href="#reservas" class="btn btn-primary">Reservar mesa</a>
+      <a href="#pedidos" class="btn btn-primary">Pide tu comida</a>
+      <a href="#carta" class="btn btn-outline">Ver la carta</a>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item"><strong>943 88 41 65</strong>Llámanos</div>
+      <div class="hero-info-item"><strong>Garagartza Plaza, 1</strong>20240 Ordizia, Gipuzkoa</div>
+      <div class="hero-info-item"><strong>Mar–Dom</strong>Cerrado los lunes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARTA ===================== -->
+<section class="section carta-bg" id="carta">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Carta Ilunpe</span>
+      <h2>Lo que cocinamos</h2>
+      <p>Para compartir, ensaladas, platos combinados, bocadillos y hamburguesas. Carta actualizada.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="carta-tabs" id="cartaTabs">
+      <button class="carta-tab active" data-target="grp-compartir">Para compartir</button>
+      <button class="carta-tab" data-target="grp-ensaladas">Ensaladas</button>
+      <button class="carta-tab" data-target="grp-combinados">Combinados</button>
+      <button class="carta-tab" data-target="grp-bocadillos">Bocadillos</button>
+      <button class="carta-tab" data-target="grp-sandwiches">Sándwiches</button>
+      <button class="carta-tab" data-target="grp-hamburguesas">Hamburguesas</button>
+      <button class="carta-tab" data-target="grp-pizzas">Pizzas</button>
+      <button class="carta-tab" data-target="grp-postres">Postres</button>
+      <button class="carta-tab" data-target="grp-batidos">Batidos</button>
+    </div>
+
+    <div id="cartaContent"></div>
+  </div>
+</section>
+
+<!-- ===================== PINTXOPOTE ===================== -->
+<section class="section pintxo-bg" id="pintxopote">
+  <div class="wrap">
+    <div class="pintxo-grid">
+      <div class="pintxo-content">
+        <h2>Pintxopote</h2>
+        <div class="pintxo-when">
+          <span class="pintxo-day">Miércoles</span>
+          <span class="pintxo-hours">19:00 – 22:00</span>
+        </div>
+        <p>Todos los miércoles por la tarde te esperamos en Ilunpe para el pintxopote: pintxos variados y un buen pote para disfrutar entre semana, en la barra o en la terraza.</p>
+        <a href="#contacto" class="btn btn-primary">Más información</a>
+      </div>
+      <div class="pintxo-photos" id="pintxoPhotos">
+        <img src="" id="pintxoPhoto" alt="Barra de pintxos en Ilunpe" style="grid-column:1/3;width:100%;object-fit:contain;border-radius:10px;background:rgba(0,0,0,0.15);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVAS ===================== -->
+<section class="section" id="reservas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Reserva tu mesa</span>
+      <h2>Te guardamos sitio</h2>
+      <p>Llámanos y te confirmamos tu mesa al momento.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="reserva-wrap" style="justify-content:center;">
+      <div class="reserva-info" style="max-width:600px;text-align:center;">
+        <h3>Reservar en Ilunpe</h3>
+        <p>Ya sea una cena entre amigos, una comida de cuadrilla o unos pintxos rápidos, para reservar tu mesa llámanos por teléfono y te lo confirmamos al momento.</p>
+
+        <div style="background:var(--beige);border-radius:10px;padding:24px;margin-top:24px;">
+          <div style="font-size:0.85rem;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Llámanos para reservar</div>
+          <a href="tel:943884165" style="display:inline-block;font-family:Georgia,serif;font-size:2.2rem;font-weight:700;color:var(--wood-dark);text-decoration:none;">📞 943 88 41 65</a>
+          <p style="margin-top:10px;color:var(--ink-soft);font-size:0.9rem;">Reservar con mínimo 1 hora de antelación.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PIDE TU COMIDA ===================== -->
+<section class="section carta-bg" id="pedidos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Para llevar</span>
+      <h2>Pide tu comida</h2>
+      <p>Elige tus platos, paga online y recógelo a la hora que prefieras. Te avisamos en cuanto el bar acepte tu pedido.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="order-wrap" id="orderWrap">
+
+      <div class="order-tabs">
+        <button class="order-tab active" id="tabNewOrder">Nuevo pedido</button>
+        <button class="order-tab" id="tabTrackOrder">Consultar mi pedido</button>
+      </div>
+
+      <!-- ===== NUEVO PEDIDO ===== -->
+      <div id="newOrderPanel">
+
+        <div class="order-step active" id="ostep1">
+          <div class="order-menu-layout">
+            <div class="order-menu-list">
+              <span class="field-label">Elige tus platos</span>
+              <div class="order-cat-tabs" id="orderCatTabs"></div>
+              <div id="orderDishList" class="order-dish-list"></div>
+            </div>
+
+            <div class="order-cart">
+              <h3>Tu pedido</h3>
+              <div id="cartItems" class="cart-items"></div>
+              <div class="cart-empty" id="cartEmpty">Aún no has añadido ningún plato.</div>
+              <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cartTotal">0,00€</strong>
+              </div>
+              <button class="btn btn-primary" id="toOrderStep2" style="width:100%;margin-top:14px;">Continuar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-step" id="ostep2">
+          <div class="booking-card" style="max-width:560px;margin:0 auto;">
+            <span class="field-label">¿Cuándo recoges tu pedido?</span>
+            <div class="form-grid">
+              <select id="pickupDate" class="select-input"></select>
+              <select id="pickupTime" class="select-input"></select>
+            </div>
+            <div class="booking-error" id="ostep2Error">Selecciona día y hora de recogida.</div>
+
+            <span class="field-label" style="margin-top:18px;">Tus datos</span>
+            <div class="form-grid">
+              <input type="text" id="ordNombre" placeholder="Nombre">
+              <input type="tel" id="ordTelefono" placeholder="Teléfono">
+            </div>
+            <div class="form-grid full">
+              <textarea id="ordNotas" placeholder="Notas (alergias, sin algún ingrediente...)"></textarea>
+            </div>
+            <div class="booking-error" id="ostep2Error2">Por favor, rellena nombre y teléfono.</div>
+
+            <div class="booking-nav">
+              <button class="btn btn-outline" id="backOstep1">Atrás</button>
+              <button class="btn btn-primary" id="toOrderStep3">Ir a pagar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-step" id="ostep3">
+          <div class="booking-card" style="max-width:480px;margin:0 auto;">
+            <div class="summary-box" id="orderSummaryBox"></div>
+
+            <span class="field-label">¿Cómo quieres pagar?</span>
+            <div class="payment-method-selector" style="display:flex;gap:10px;margin-bottom:16px;">
+              <button type="button" class="payment-method-btn active" id="payMethodCard" onclick="setPaymentMethod('tarjeta')" style="flex:1;padding:14px 10px;border:1.5px solid var(--wood-mid);border-radius:8px;background:var(--wood-dark);color:var(--wood-gold);font-weight:700;font-size:0.88rem;cursor:pointer;transition:all .2s;">💳 Pagar online</button>
+              <button type="button" class="payment-method-btn" id="payMethodCash" onclick="setPaymentMethod('efectivo')" style="flex:1;padding:14px 10px;border:1.5px solid var(--wood-mid);border-radius:8px;background:var(--white);color:var(--wood-dark);font-weight:700;font-size:0.88rem;cursor:pointer;transition:all .2s;">💶 Pagar en el bar</button>
+            </div>
+
+            <div id="cardPaymentBlock">
+              <div class="stripe-mock">
+                <div class="stripe-mock-header">
+                  <span>🔒 Pago seguro</span>
+                  <span class="stripe-badge">stripe</span>
+                </div>
+                <div class="form-grid full">
+                  <input type="text" id="cardNumber" placeholder="Número de tarjeta" maxlength="19">
+                </div>
+                <div class="form-grid">
+                  <input type="text" id="cardExpiry" placeholder="MM / AA" maxlength="5">
+                  <input type="text" id="cardCvc" placeholder="CVC" maxlength="3">
+                </div>
+                <div class="form-grid full">
+                  <input type="text" id="cardName" placeholder="Nombre en la tarjeta">
+                </div>
+                <p class="stripe-disclaimer">Pago de demostración — no se realiza ningún cargo real.</p>
+              </div>
+              <div class="booking-error" id="ostep3Error">Revisa los datos de la tarjeta.</div>
+            </div>
+
+            <div id="cashPaymentBlock" style="display:none;background:var(--beige);border-radius:8px;padding:18px;text-align:center;">
+              <div style="font-size:1.8rem;margin-bottom:6px;">💶</div>
+              <p style="color:var(--wood-dark);font-weight:600;margin-bottom:4px;">Pagarás al recoger tu pedido</p>
+              <p style="color:var(--ink-soft);font-size:0.85rem;">Ten preparado el importe exacto si es posible. Tu pedido se reservará a tu nombre hasta la hora de recogida.</p>
+            </div>
+
+            <div class="booking-nav">
+              <button class="btn btn-outline" id="backOstep2">Atrás</button>
+              <button class="btn btn-primary" id="toOrderStep4">Pagar y enviar pedido</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-step" id="ostep4">
+          <div class="confirm-box" style="max-width:480px;margin:0 auto;">
+            <div class="confirm-icon">✓</div>
+            <h3>¡Pedido enviado!</h3>
+            <p style="color:var(--ink-soft)">El bar tiene que confirmar tu pedido. Te lo indicamos aquí debajo.</p>
+            <div class="confirm-code" id="orderConfirmCode"></div>
+            <div class="order-status-box" id="orderStatusBox"></div>
+            <div class="summary-box" id="orderSummaryBox2" style="text-align:left;margin-top:20px;"></div>
+            <button class="btn btn-outline" id="newOrderBtn" style="margin-top:10px;">Hacer otro pedido</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== CONSULTAR PEDIDO ===== -->
+      <div id="trackOrderPanel" style="display:none;">
+        <div class="booking-card" style="max-width:480px;margin:0 auto;">
+          <span class="field-label">Código de tu pedido</span>
+          <div class="form-grid full">
+            <input type="text" id="trackCode" placeholder="Ej. PED-AB3F9">
+          </div>
+          <div class="booking-error" id="trackError">No hemos encontrado ningún pedido con ese código.</div>
+          <button class="btn btn-primary" id="trackBtn" style="width:100%;margin-top:6px;">Consultar estado</button>
+
+          <div id="trackResult" style="margin-top:22px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOSOTROS ===================== -->
+<section class="section carta-bg" id="nosotros">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-eyebrow">Nuestra taberna</span>
+        <h2>Un rincón con carácter en Ordizia</h2>
+        <p>En Ilunpe Taberna creemos en lo de siempre: buena comida, raciones generosas y un trato cercano. Estamos en plena Garagartza Plaza, en el centro de Ordizia, con terraza para disfrutar del buen tiempo y un ambiente acogedor para cualquier ocasión.</p>
+        <p>Pintxos, ensaladas, platos combinados, bocadillos y nuestras famosas hamburguesas — todo preparado al momento, para comer aquí, para llevar o a domicilio.</p>
+        <a href="#carta" class="btn btn-outline">Descubre la carta</a>
+      </div>
+      <div class="about-photos" id="aboutPhotos">
+        <img src="" id="aboutLogo" alt="Cartel Ilunpe Kafetegia" style="grid-column:1/3;aspect-ratio:16/9;object-fit:contain;background:var(--wood-dark);border-radius:10px;padding:14px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="section contact-bg" id="contacto">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Visítanos</span>
+      <h2>Te esperamos</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div><strong>Dirección</strong><span>Garagartza Plaza, 1 · 20240 Ordizia, Gipuzkoa</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div><strong>Teléfono</strong><a href="tel:943884165">943 88 41 65</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📷</div>
+          <div><strong>Instagram</strong><span>@ilunpe_taberna</span></div>
+        </div>
+      </div>
+      <div>
+        <table class="schedule-table">
+          <tr class="closed"><td>Lunes</td><td>Cerrado</td></tr>
+          <tr><td>Martes</td><td>09:00 – 23:00</td></tr>
+          <tr><td>Miércoles</td><td>09:00 – 23:00</td></tr>
+          <tr><td>Jueves</td><td>09:00 – 23:00</td></tr>
+          <tr><td>Viernes</td><td>09:00 – 00:00</td></tr>
+          <tr><td>Sábado</td><td>10:00 – 00:00</td></tr>
+          <tr><td>Domingo</td><td>10:00 – 23:00</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Ilunpe Taberna · Garagartza Plaza, 1, Ordizia · 943 88 41 65
+</footer>
+
+<script>
+// =====================================================================
+// POLYFILL DE window.storage
+// =====================================================================
+// window.storage (con .get/.set/.delete/.list) solo existe de forma nativa
+// dentro de los artifacts de Claude.ai. Si este archivo se abre fuera de
+// ese entorno (descargado y abierto como HTML local, o subido a un
+// hosting propio), window.storage no está definido.
+//
+// Este polyfill detecta esa situación y crea una versión equivalente
+// basada en localStorage del navegador, para que TODA la lógica de la
+// app (reservas, pedidos, modo cerrado, etc.) funcione igual en ambos
+// casos sin tener que duplicar código.
+//
+// Diferencia importante: localStorage es POR NAVEGADOR Y POR ORIGEN.
+// Es decir, si abres este HTML local en tu ordenador, los datos quedan
+// guardados en ESE navegador. Si lo abres desde el móvil, son datos
+// distintos. El comportamiento "compartido entre todos los usuarios"
+// (shared:true) solo es real dentro de Claude.ai; aquí, en modo local,
+// "compartido" y "personal" usan el mismo almacenamiento del navegador
+// porque no hay servidor central. Para tener datos realmente
+// compartidos entre el panel del bar y la web de clientes en un
+// despliegue real, hace falta una base de datos / backend propio.
+// =====================================================================
+(function(){
+  if(window.storage && typeof window.storage.get === 'function'){
+    return; // ya existe (estamos dentro de un artifact de Claude.ai)
+  }
+
+  const PREFIX = 'ilunpe_storage::';
+
+  function readAll(){
+    let data = {};
+    try{
+      const raw = window.localStorage.getItem(PREFIX + 'data');
+      if(raw) data = JSON.parse(raw);
+    }catch(e){}
+    return data;
+  }
+  function writeAll(data){
+    try{
+      window.localStorage.setItem(PREFIX + 'data', JSON.stringify(data));
+    }catch(e){
+      console.error('No se pudo escribir en localStorage', e);
+    }
+  }
+
+  window.storage = {
+    async get(key, shared){
+      const data = readAll();
+      if(!(key in data)) return null;
+      return { key, value: data[key], shared: !!shared };
+    },
+    async set(key, value, shared){
+      const data = readAll();
+      data[key] = value;
+      writeAll(data);
+      return { key, value, shared: !!shared };
+    },
+    async delete(key, shared){
+      const data = readAll();
+      const existed = key in data;
+      delete data[key];
+      writeAll(data);
+      return { key, deleted: existed, shared: !!shared };
+    },
+    async list(prefix, shared){
+      const data = readAll();
+      const keys = Object.keys(data).filter(k => !prefix || k.startsWith(prefix));
+      return { keys, prefix: prefix || undefined, shared: !!shared };
+    }
+  };
+
+  console.info('[Ilunpe] window.storage no disponible de forma nativa: usando almacenamiento local del navegador (localStorage) como respaldo.');
+})();
+
+
+const IMG = {
+  "patatas_bravas": "images/patatas_bravas.jpg",
+  "nachos_guacamole": "images/nachos_guacamole.jpg",
+  "huevos_bacon": "images/huevos_bacon.jpg",
+  "panceta_bacon": "images/panceta_bacon.jpg",
+  "pizza_verduras": "images/pizza_verduras.jpg",
+  "pizza_bacon": "images/pizza_bacon.jpg",
+  "hamburguesa_ilunpe": "images/hamburguesa_ilunpe.jpg",
+  "ensalada_cesar": "images/ensalada_cesar.jpg",
+  "rabas": "images/rabas.jpg",
+  "chipirones": "images/chipirones.jpg",
+  "mici": "images/mici.jpg",
+  "ensalada_cabra": "images/ensalada_cabra.jpg",
+  "ensalada_mixta": "images/ensalada_mixta.jpg",
+  "hamburguesa_pollo": "images/hamburguesa_pollo.jpg",
+  "logo_icon": "images/logo_icon.jpg",
+  "logo_full": "images/logo_full.jpg",
+  "hamburguesa_completa": "images/hamburguesa_completa.jpg",
+  "pizza_papayork": "images/pizza_papayork.jpg",
+  "pizza_pottoka": "images/pizza_pottoka.jpg",
+  "plato_filete": "images/plato_filete.jpg",
+  "pintxopote_barra": "images/pintxopote_barra.jpg",
+  "bar_interior": "images/bar_interior.jpg",
+  "pechuga": "images/pechuga.png",
+  "ilunpe": "images/ilunpe.png",
+  "fresa": "images/fresa.png",
+  "frappe": "images/frappe.png",
+  "sandwich_atun": "images/sandwich_atun.png",
+  "pizza_donapapy": "images/pizza_donapapy.png",
+  "pizza_pollobbq": "images/pizza_pollobbq.png",
+  "tortilla_variada": "images/tortilla_variada.png",
+  "boc_bacon_queso": "images/boc_bacon_queso.png",
+  "plato_filete_v2": "images/plato_filete_v2.png",
+  "boc_pechuga_queso_pimiento": "images/boc_pechuga_queso_pimiento.png",
+  "boc_especial_ilunpe": "images/boc_especial_ilunpe.png",
+  "batido_fresa": "images/batido_fresa.png",
+  "frappe_img": "images/frappe_img.png",
+  "sandwich_vegetal_atun": "images/sandwich_vegetal_atun.png",
+  "batido_vainilla": "images/batido_vainilla.png",
+  "smoothie_tropical_heaven": "images/smoothie_tropical_heaven.png",
+  "smoothie_vitality": "images/smoothie_vitality.png",
+  "smoothie_caribbean_passion": "images/smoothie_caribbean_passion.png",
+  "smoothie_berries_paradise": "images/smoothie_berries_paradise.png",
+  "smoothie_colada_jungle": "images/smoothie_colada_jungle.png",
+  "smoothie_dragon_fruit_mix": "images/smoothie_dragon_fruit_mix.png",
+  "smoothie_green_power": "images/smoothie_green_power.png",
+  "smoothie_delightful": "images/smoothie_delightful.png"
+};
+
+const CARTA = {
+  "grp-compartir": {
+    titulo: "Para compartir",
+    euskera: "Partekatzeko",
+    platos: [
+      { num: 1, nombre: "Patatas bravas / ali-oli", ing: "Patatas fritas con salsa brava y alioli casero.", precio: "7,60€", foto: "patatas_bravas" },
+      { num: 2, nombre: "Nachos con guacamole casero", ing: "Nachos de maíz con guacamole preparado en casa.", precio: "8,80€", foto: "nachos_guacamole" },
+      { num: 3, nombre: "Rabas", ing: "Anillas de calamar rebozadas y fritas.", precio: "10,30€", foto: "rabas" },
+      { num: 4, nombre: "Croquetas de jamón (6 uds.)", ing: "Croquetas caseras de jamón.", precio: "11,30€", foto: null },
+      { num: 5, nombre: "Chipirones fritos", ing: "Chipirones frescos fritos.", precio: "12,90€", foto: "chipirones" },
+      { num: 6, nombre: "Fingers de pollo", ing: "Tiras de pollo rebozado.", precio: "9,20€", foto: null },
+      { num: 7, nombre: "Ración de MICI", ing: "Mici a la parrilla con patatas y salsa.", precio: "11,00€", foto: "mici" },
+      { num: 8, nombre: "Plato de jamón ibérico", ing: "Jamón ibérico cortado a cuchillo.", precio: "18,90€", foto: null }
+    ]
+  },
+  "grp-ensaladas": {
+    titulo: "Ensaladas",
+    euskera: "Entsaladak",
+    platos: [
+      { num: 9, nombre: "Ensalada mixta", ing: "Lechuga, tomate, maíz, pimiento rojo, espárragos, huevo cocido, atún, jamón serrano, aceitunas y vinagre de módena.", precio: "11,90€", foto: "ensalada_mixta" },
+      { num: 10, nombre: "Ensalada César", ing: "Lechuga, tomate, queso, pollo, bacon, picatostes y salsa césar.", precio: "13,90€", foto: "ensalada_cesar" },
+      { num: 11, nombre: "Ensalada de cabra", ing: "Lechuga, tomate, queso de cabra, frutos secos, vinagre de módena y miel.", precio: "13,90€", foto: "ensalada_cabra" }
+    ]
+  },
+  "grp-combinados": {
+    titulo: "Platos combinados",
+    euskera: "Plater konbinatuak",
+    platos: [
+      { num: 12, nombre: "Lomo, patatas, pimiento rojo, huevo frito y croqueta", ing: "", precio: "15,90€", foto: null },
+      { num: 13, nombre: "Pechuga, patatas, pimiento verde, huevo frito y croqueta", ing: "", precio: "15,90€", foto: null },
+      { num: 14, nombre: "Filete, patatas, pimiento rojo y ensalada", ing: "", precio: "16,90€", foto: "plato_filete_v2" },
+      { num: 15, nombre: "Huevos fritos con patatas y bacon", ing: "", precio: "15,90€", foto: "huevos_bacon" },
+      { num: 51, nombre: "Huevos fritos con patatas y jamón serrano", ing: "", precio: "16,90€", foto: null }
+    ]
+  },
+  "grp-bocadillos": {
+    titulo: "Bocadillos",
+    euskera: "Ogitartekoak",
+    platos: [
+      { num: 16, nombre: "Tortillas variadas", ing: "Patata, jamón o atún.", precio: "8,30€", foto: "tortilla_variada" },
+      { num: 17, nombre: "Lomo, queso y pimiento rojo", ing: "", precio: "8,90€", foto: null },
+      { num: 18, nombre: "Pechuga, queso y pimiento verde", ing: "", precio: "8,90€", foto: "boc_pechuga_queso_pimiento" },
+      { num: 19, nombre: "Bacon, queso, pimiento verde y alioli", ing: "", precio: "8,90€", foto: "boc_bacon_queso" },
+      { num: 20, nombre: "Rabas con alioli", ing: "", precio: "8,90€", foto: null },
+      { num: 21, nombre: "Especial Ilunpe", ing: "Pechuga, queso, bacon, cebolla caramelizada y ali-oli.", precio: "10,30€", foto: "boc_especial_ilunpe" }
+    ]
+  },
+  "grp-sandwiches": {
+    titulo: "Sándwiches",
+    euskera: "Sandwichak",
+    platos: [
+      { num: 22, nombre: "Sándwich mixto", ing: "Jamón york y queso.", precio: "7,30€", foto: null },
+      { num: 23, nombre: "Sándwich mixto vegetal", ing: "Jamón york, queso, huevo cocido, lechuga, tomate, cebolla y mayonesa.", precio: "8,30€", foto: null },
+      { num: 24, nombre: "Sándwich vegetal de atún", ing: "Atún, queso, huevo cocido, lechuga, tomate y mayonesa.", precio: "8,50€", foto: "sandwich_vegetal_atun" }
+    ]
+  },
+  "grp-hamburguesas": {
+    titulo: "Hamburguesas",
+    euskera: "Hanburgesak",
+    platos: [
+      { num: 25, nombre: "Simple", ing: "Carne de vaca y queso.", precio: "9,90€", foto: null },
+      { num: 26, nombre: "Completa", ing: "Carne de vaca, queso, lechuga, tomate, cebolla caramelizada, bacon y huevo frito.", precio: "13,30€", foto: "hamburguesa_completa" },
+      { num: 27, nombre: "Vegetariana", ing: "Hamburguesa vegetal, lechuga y tomate.", precio: "12,30€", foto: null },
+      { num: 28, nombre: "Pollo crujiente", ing: "Carne de pollo rebozado, cheddar, lechuga, tomate, pepinillos, cebolla morada, bacon, mayonesa y salsa cheddar con cebolla crujiente.", precio: "13,90€", foto: "hamburguesa_pollo" },
+      { num: 29, nombre: "Especial Ilunpe", ing: "Carne de chuletón, lechuga, tomate, cebolla caramelizada, bacon, huevo frito y salsa cheddar con tiras de bacon.", precio: "15,90€", foto: "hamburguesa_ilunpe" }
+    ]
+  },
+  "grp-pizzas": {
+    titulo: "Pizzas",
+    euskera: "Pizzak",
+    platos: [
+      { num: 60, numCarta: 1,  nombre: "Margarita",    ing: "Tomate, mozzarella y AOVE.",                                                                       precio: "14,95€", foto: null },
+      { num: 61, numCarta: 2,  nombre: "Papayork",     ing: "Tomate, mozzarella, jamón york, papada ibérica y ralladura de parmesano.",                         precio: "14,95€", foto: "pizza_papayork" },
+      { num: 62, numCarta: 3,  nombre: "Pollo BBQ",    ing: "Tomate, mozzarella, pollo, champiñón, bacón ahumado y salsa barbacoa.",                            precio: "14,95€", foto: "pizza_pollobbq" },
+      { num: 63, numCarta: 4,  nombre: "Todo Queso",   ing: "Mozzarella, havarti, gorgonzola y parmesano.",                                                     precio: "14,95€", foto: null },
+      { num: 64, numCarta: 5,  nombre: "De la Huerta", ing: "Tomate, mozzarella, calabacín, pimiento rojo, cebolla, berenjena, AOVE y ralladura de parmesano.", precio: "14,95€", foto: null },
+      { num: 65, numCarta: 6,  nombre: "Blanca Nieves",ing: "Mozzarella, champiñones, nata, bacón ahumado y pimienta negra.",                                   precio: "14,95€", foto: null },
+      { num: 66, numCarta: 7,  nombre: "Doñapepi",     ing: "Tomate, mozzarella, pepperoni y ralladura de parmesano.",                                          precio: "14,95€", foto: "pizza_donapapy" },
+      { num: 67, numCarta: 8,  nombre: "Polloka",      ing: "Tomate, mozzarella, pollo, papada ibérica, calabacín y ralladura de parmesano.",                   precio: "14,95€", foto: null },
+      { num: 68, numCarta: 9,  nombre: "Politta",      ing: "Tomate, mozzarella, bonito, cebolla, pimiento verde y ralladura de parmesano.",                    precio: "14,95€", foto: null },
+      { num: 69, numCarta: 10, nombre: "Aitor Lasa",   ing: "Masa con caldo de boletus, scamorza affumicata, mozzarella, portobello y papada ibérica.",        precio: "14,95€", foto: null }
+    ]
+  },
+  "grp-batidos": {
+    titulo: "Batidos",
+    euskera: "Esneki-bibotak",
+    platos: [
+      { num: 40, nombre: "Batido de vainilla", ing: "Con nata +1,00€", precio: "4,90€", foto: "batido_vainilla" },
+      { num: 41, nombre: "Batido de chocolate", ing: "Con nata +1,00€", precio: "4,90€", foto: null },
+      { num: 42, nombre: "Batido de fresa", ing: "Con nata +1,00€", precio: "4,90€", foto: "batido_fresa" },
+      { num: 52, nombre: "Frapé", ing: "Con nata +1,10€", precio: "3,80€", foto: "frappe_img" },
+      { num: 43, nombre: "Tropical Heaven", ing: "Melón, mango, kiwi, piña.", precio: "6,50€", foto: "smoothie_tropical_heaven" },
+      { num: 44, nombre: "Vitality", ing: "Plátano, fresa.", precio: "6,50€", foto: "smoothie_vitality" },
+      { num: 45, nombre: "Caribbean Passion", ing: "Mango, papaya, piña.", precio: "6,50€", foto: "smoothie_caribbean_passion" },
+      { num: 46, nombre: "Berries Paradise", ing: "Mango, cereza, arándano, fresa.", precio: "6,50€", foto: "smoothie_berries_paradise" },
+      { num: 47, nombre: "Colada Jungle", ing: "Plátano, coco, piña.", precio: "6,50€", foto: "smoothie_colada_jungle" },
+      { num: 48, nombre: "Dragon Fruit Mix", ing: "Mango, fresa, pitaya.", precio: "6,50€", foto: "smoothie_dragon_fruit_mix" },
+      { num: 49, nombre: "Green Power", ing: "Pepino, col rizada, piña, espinaca.", precio: "6,50€", foto: "smoothie_green_power" },
+      { num: 50, nombre: "Delightful", ing: "Plátano, arándano, mango, açaí.", precio: "6,50€", foto: "smoothie_delightful" }
+    ]
+  },
+  "grp-postres": {
+    titulo: "Postres",
+    euskera: "Postreak",
+    platos: []
+  }
+};
+
+const CARTA_NOTA = "Complemento extra: 1,50€ · Ración de pan: 1€";
+
+
+// ============== MENU MÓVIL ==============
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+function closeMenu(){ navLinks.classList.remove('open'); }
+
+// ============== MODO CERRADO (controlado desde el panel del bar) ==============
+let SITE_CLOSED = false;
+
+async function checkClosedMode(){
+  try{
+    const res = await window.storage.get('modo_cerrado', true);
+    SITE_CLOSED = res ? JSON.parse(res.value).activo : false;
+  }catch(e){
+    SITE_CLOSED = false;
+  }
+  applyClosedModeUI();
+}
+
+function applyClosedModeUI(){
+  const banner = document.getElementById('closedModeBanner');
+  if(!banner) return;
+  banner.style.display = SITE_CLOSED ? 'block' : 'none';
+
+  // Deshabilitar continuar en reservas
+  const toStep2Btn = document.getElementById('toStep2');
+  if(toStep2Btn) toStep2Btn.disabled = SITE_CLOSED;
+
+  // Deshabilitar continuar en pedidos
+  const toOrderStep2Btn = document.getElementById('toOrderStep2');
+  if(toOrderStep2Btn) toOrderStep2Btn.disabled = SITE_CLOSED;
+}
+
+checkClosedMode();
+setInterval(checkClosedMode, 30000);
+
+// ============== RENDER CARTA ==============
+const cartaContent = document.getElementById('cartaContent');
+const cartaTabs = document.querySelectorAll('.carta-tab');
+
+function dishImg(foto, nombre){
+  if(foto && IMG[foto]){
+    return `<img class="dish-photo" src="${IMG[foto]}" alt="${nombre}" loading="lazy">`;
+  }
+  return `<div class="dish-photo-placeholder">Foto<br>próximamente</div>`;
+}
+
+function renderGroup(key){
+  const grupo = CARTA[key];
+
+  if(grupo.platos.length === 0){
+    return `<div class="carta-group">
+      <div class="carta-group-title">
+        <h3>${grupo.titulo}</h3>
+        <span class="line"></span>
+        <span class="euskera">${grupo.euskera}</span>
+      </div>
+      <div style="text-align:center;padding:50px 20px;color:var(--ink-soft);">
+        <p style="font-size:1.05rem;">🍮 Muy pronto añadiremos nuestros postres a la carta.</p>
+      </div>
+    </div>`;
+  }
+
+  let html = `<div class="carta-group">
+    <div class="carta-group-title">
+      <h3>${grupo.titulo}</h3>
+      <span class="line"></span>
+      <span class="euskera">${grupo.euskera}</span>
+    </div>
+    <div class="dish-grid">`;
+
+  grupo.platos.forEach(p => {
+    html += `
+      <div class="dish-card">
+        ${dishImg(p.foto, p.nombre)}
+        <div class="dish-body">
+          <div class="dish-top">
+            <span class="dish-name">${p.nombre}</span>
+            <span class="dish-num">${p.numCarta !== undefined ? p.numCarta : p.num}</span>
+          </div>
+          ${p.ing ? `<div class="dish-ing">${p.ing}</div>` : '<div class="dish-ing"></div>'}
+          <div class="dish-price">${p.precio}</div>
+        </div>
+      </div>`;
+  });
+
+  html += `</div></div>`;
+  if(key === 'grp-bocadillos'){
+    html += `<p style="text-align:center;color:var(--ink-soft);font-size:0.85rem;margin-top:-30px;margin-bottom:30px;">${CARTA_NOTA}</p>`;
+  }
+  if(key === 'grp-batidos'){
+    html += `<p style="text-align:center;color:var(--ink-soft);font-size:0.85rem;margin-top:-30px;margin-bottom:30px;">Vainilla, chocolate y fresa con nata: 5,90€ · Smoothies naturales hechos al momento.</p>`;
+  }
+  return html;
+}
+
+function showGroup(key){
+  cartaContent.innerHTML = renderGroup(key);
+  cartaTabs.forEach(t => t.classList.toggle('active', t.dataset.target === key));
+}
+
+cartaTabs.forEach(tab => {
+  tab.addEventListener('click', () => showGroup(tab.dataset.target));
+});
+
+showGroup('grp-compartir');
+
+// ============== LOGO ==============
+document.getElementById('brandLogo').src = IMG.logo_full;
+document.getElementById('aboutLogo').src = IMG.logo_full;
+
+// ============== HERO BACKGROUND ==============
+document.getElementById('heroBg').style.backgroundImage = `url(${IMG.bar_interior})`;
+
+// ============== PINTXOPOTE PHOTO ==============
+document.getElementById('pintxoPhoto').src = IMG.pintxopote_barra;
+
+// ============== RESERVAS ==============
+
+// --- Horario de apertura por día de la semana (0=domingo ... 6=sábado) ---
+const HORARIO = {
+  1: null,                 // Lunes cerrado
+  2: ['09:00','23:00'],    // Martes
+  3: ['09:00','23:00'],    // Miércoles
+  4: ['09:00','23:00'],    // Jueves
+  5: ['09:00','00:00'],    // Viernes
+  6: ['10:00','00:00'],    // Sábado
+  0: ['10:00','23:00'],    // Domingo
+};
+
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS_SEMANA = ['L','M','X','J','V','S','D'];
+
+let state = {
+  pax: 2,
+  viewYear: new Date().getFullYear(),
+  viewMonth: new Date().getMonth(),
+  selectedDate: null, // 'YYYY-MM-DD'
+  selectedTime: null,
+};
+
+// ---- Generar franjas horarias cada 30 min dentro del horario de apertura ----
+function getSlotsForDate(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  const dow = d.getDay();
+  const rango = HORARIO[dow];
+  if(!rango) return [];
+  let [hStart, mStart] = rango[0].split(':').map(Number);
+  let [hEnd, mEnd] = rango[1].split(':').map(Number);
+  if(hEnd === 0 && mEnd === 0) hEnd = 24;
+
+  const slots = [];
+  let totalStart = hStart*60 + mStart;
+  let totalEnd = hEnd*60 + mEnd;
+  // última reserva 1h antes del cierre
+  totalEnd -= 60;
+
+  for(let t = totalStart; t <= totalEnd; t += 30){
+    const hh = Math.floor(t/60) % 24;
+    const mm = t % 60;
+    slots.push(`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`);
+  }
+  return slots;
+}
+
+// ============== APLANAR CARTA EN LISTA DE PLATOS PEDIBLES ==============
+function getAllDishes(){
+  const list = [];
+  Object.keys(CARTA).forEach(catKey => {
+    const grupo = CARTA[catKey];
+    grupo.platos.forEach(p => {
+      // Solo incluir platos con precio numérico válido (excluye "por confirmar")
+      const precioNum = parseFloat((p.precio || '').replace(/[^\d,.-]/g,'').split('/')[0].replace(',','.'));
+      if(!isNaN(precioNum)){
+        list.push({ ...p, cat: catKey, catTitulo: grupo.titulo, precioNum });
+      }
+    });
+  });
+  return list;
+}
+
+const ALL_DISHES = getAllDishes();
+const CATS_FOR_ORDER = [...new Set(ALL_DISHES.map(d => d.cat))];
+
+let cart = {}; // { num: { dish, qty } }
+let orderState = {
+  pickupDate: null,
+  pickupTime: null,
+};
+
+// ============== RENDER LISTA DE PLATOS PARA PEDIR ==============
+const orderCatTabs = document.getElementById('orderCatTabs');
+const orderDishList = document.getElementById('orderDishList');
+
+function renderOrderCatTabs(){
+  let html = `<button class="active" data-cat="all">Todo</button>`;
+  CATS_FOR_ORDER.forEach(cat => {
+    html += `<button data-cat="${cat}">${CARTA[cat].titulo}</button>`;
+  });
+  orderCatTabs.innerHTML = html;
+
+  orderCatTabs.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      orderCatTabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderOrderDishList(btn.dataset.cat);
+    });
+  });
+}
+
+function renderOrderDishList(catFilter){
+  const dishes = catFilter === 'all' ? ALL_DISHES : ALL_DISHES.filter(d => d.cat === catFilter);
+  let html = '';
+  dishes.forEach(d => {
+    const photo = d.foto && IMG[d.foto] ? IMG[d.foto] : null;
+    html += `
+      <div class="order-dish-row">
+        ${photo ? `<img class="order-dish-row-photo" src="${photo}" alt="${d.nombre}">`
+                : `<div class="order-dish-row-photo" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🍽️</div>`}
+        <div class="order-dish-row-info">
+          <div class="order-dish-row-name">${d.nombre}</div>
+          <div class="order-dish-row-price">${d.precio}</div>
+        </div>
+        <button class="order-add-btn" data-num="${d.num}">+</button>
+      </div>`;
+  });
+  orderDishList.innerHTML = html || `<p style="padding:20px;color:var(--ink-soft);">No hay platos en esta categoría.</p>`;
+
+  orderDishList.querySelectorAll('.order-add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      addToCart(parseInt(btn.dataset.num));
+    });
+  });
+}
+
+// ============== CARRITO ==============
+function addToCart(num){
+  const dish = ALL_DISHES.find(d => d.num === num);
+  if(!dish) return;
+  if(cart[num]){
+    cart[num].qty++;
+  }else{
+    cart[num] = { dish, qty: 1 };
+  }
+  renderCart();
+}
+
+function changeQty(num, delta){
+  if(!cart[num]) return;
+  cart[num].qty += delta;
+  if(cart[num].qty <= 0){
+    delete cart[num];
+  }
+  renderCart();
+}
+
+function renderCart(){
+  const cartItems = document.getElementById('cartItems');
+  const cartEmpty = document.getElementById('cartEmpty');
+  const cartTotal = document.getElementById('cartTotal');
+  const keys = Object.keys(cart);
+
+  if(keys.length === 0){
+    cartItems.innerHTML = '';
+    cartEmpty.style.display = 'block';
+    cartTotal.textContent = '0,00€';
+    return;
+  }
+  cartEmpty.style.display = 'none';
+
+  let html = '';
+  let total = 0;
+  keys.forEach(num => {
+    const { dish, qty } = cart[num];
+    const subtotal = dish.precioNum * qty;
+    total += subtotal;
+    html += `
+      <div class="cart-row">
+        <span class="cart-row-name">${dish.nombre}</span>
+        <div class="cart-row-qty">
+          <button data-num="${num}" data-delta="-1">−</button>
+          <span>${qty}</span>
+          <button data-num="${num}" data-delta="1">+</button>
+        </div>
+        <span class="cart-row-price">${subtotal.toFixed(2).replace('.',',')}€</span>
+      </div>`;
+  });
+  cartItems.innerHTML = html;
+  cartTotal.textContent = total.toFixed(2).replace('.',',') + '€';
+
+  cartItems.querySelectorAll('button[data-delta]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      changeQty(parseInt(btn.dataset.num), parseInt(btn.dataset.delta));
+    });
+  });
+}
+
+function getCartTotal(){
+  return Object.values(cart).reduce((sum, { dish, qty }) => sum + dish.precioNum * qty, 0);
+}
+
+// ============== INICIALIZAR LISTA ==============
+renderOrderCatTabs();
+renderOrderDishList('all');
+renderCart();
+
+// ============== TABS NUEVO PEDIDO / CONSULTAR ==============
+const tabNewOrder = document.getElementById('tabNewOrder');
+const tabTrackOrder = document.getElementById('tabTrackOrder');
+const newOrderPanel = document.getElementById('newOrderPanel');
+const trackOrderPanel = document.getElementById('trackOrderPanel');
+
+tabNewOrder.addEventListener('click', () => {
+  tabNewOrder.classList.add('active');
+  tabTrackOrder.classList.remove('active');
+  newOrderPanel.style.display = 'block';
+  trackOrderPanel.style.display = 'none';
+});
+tabTrackOrder.addEventListener('click', () => {
+  tabTrackOrder.classList.add('active');
+  tabNewOrder.classList.remove('active');
+  trackOrderPanel.style.display = 'block';
+  newOrderPanel.style.display = 'none';
+});
+
+// ============== HORARIOS DE RECOGIDA ==============
+const pickupDateSel = document.getElementById('pickupDate');
+const pickupTimeSel = document.getElementById('pickupTime');
+
+function buildPickupDateOptions(){
+  const today = new Date();
+  let html = '';
+  for(let i=0; i<14; i++){
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    const dow = d.getDay();
+    if(HORARIO[dow] === null) continue; // cerrado ese día
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const diasSemana = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const label = i === 0 ? `Hoy — ${diasSemana[dow]} ${d.getDate()}` :
+                  i === 1 ? `Mañana — ${diasSemana[dow]} ${d.getDate()}` :
+                  `${diasSemana[dow]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+    html += `<option value="${key}">${label}</option>`;
+  }
+  pickupDateSel.innerHTML = html;
+}
+
+function buildPickupTimeOptions(){
+  const dateKey = pickupDateSel.value;
+  if(!dateKey){ pickupTimeSel.innerHTML = ''; return; }
+  const slots = getSlotsForDate(dateKey);
+  pickupTimeSel.innerHTML = slots.map(t => `<option value="${t}">${t}</option>`).join('');
+}
+
+pickupDateSel.addEventListener('change', buildPickupTimeOptions);
+
+buildPickupDateOptions();
+buildPickupTimeOptions();
+
+// ============== NAVEGACIÓN ENTRE PASOS DEL PEDIDO ==============
+const ostep1 = document.getElementById('ostep1');
+const ostep2 = document.getElementById('ostep2');
+const ostep3 = document.getElementById('ostep3');
+const ostep4 = document.getElementById('ostep4');
+
+document.getElementById('toOrderStep2').addEventListener('click', () => {
+  if(Object.keys(cart).length === 0) return;
+  ostep1.classList.remove('active');
+  ostep2.classList.add('active');
+});
+
+document.getElementById('backOstep1').addEventListener('click', () => {
+  ostep2.classList.remove('active');
+  ostep1.classList.add('active');
+});
+
+document.getElementById('toOrderStep3').addEventListener('click', () => {
+  const err1 = document.getElementById('ostep2Error');
+  const err2 = document.getElementById('ostep2Error2');
+  const nombre = document.getElementById('ordNombre').value.trim();
+  const telefono = document.getElementById('ordTelefono').value.trim();
+
+  let ok = true;
+  if(!pickupDateSel.value || !pickupTimeSel.value){
+    err1.style.display = 'block'; ok = false;
+  } else err1.style.display = 'none';
+
+  if(!nombre || !telefono){
+    err2.style.display = 'block'; ok = false;
+  } else err2.style.display = 'none';
+
+  if(!ok) return;
+
+  const total = getCartTotal();
+  document.getElementById('orderSummaryBox').innerHTML = `
+    <div class="summary-row"><span>Recogida</span><strong>${fmtDate(pickupDateSel.value)}, ${pickupTimeSel.value}</strong></div>
+    <div class="summary-row"><span>Artículos</span><strong>${Object.values(cart).reduce((s,c)=>s+c.qty,0)}</strong></div>
+    <div class="summary-row"><span>Total a pagar</span><strong>${total.toFixed(2).replace('.',',')}€</strong></div>
+  `;
+
+  ostep2.classList.remove('active');
+  ostep3.classList.add('active');
+});
+
+document.getElementById('backOstep2').addEventListener('click', () => {
+  ostep3.classList.remove('active');
+  ostep2.classList.add('active');
+});
+
+// Formateo automático de campos de tarjeta
+const cardNumberInput = document.getElementById('cardNumber');
+cardNumberInput.addEventListener('input', () => {
+  let v = cardNumberInput.value.replace(/\D/g,'').slice(0,16);
+  cardNumberInput.value = v.replace(/(.{4})/g,'$1 ').trim();
+});
+const cardExpiryInput = document.getElementById('cardExpiry');
+cardExpiryInput.addEventListener('input', () => {
+  let v = cardExpiryInput.value.replace(/\D/g,'').slice(0,4);
+  if(v.length >= 3) v = v.slice(0,2) + ' / ' + v.slice(2);
+  cardExpiryInput.value = v;
+});
+const cardCvcInput = document.getElementById('cardCvc');
+cardCvcInput.addEventListener('input', () => {
+  cardCvcInput.value = cardCvcInput.value.replace(/\D/g,'').slice(0,3);
+});
+
+// Selector de método de pago (tarjeta online / efectivo en el bar)
+let metodoPagoSeleccionado = 'tarjeta';
+function setPaymentMethod(metodo){
+  metodoPagoSeleccionado = metodo;
+  const btnCard = document.getElementById('payMethodCard');
+  const btnCash = document.getElementById('payMethodCash');
+  const cardBlock = document.getElementById('cardPaymentBlock');
+  const cashBlock = document.getElementById('cashPaymentBlock');
+  const btnPagar = document.getElementById('toOrderStep4');
+  if(metodo === 'tarjeta'){
+    btnCard.style.background = 'var(--wood-dark)'; btnCard.style.color = 'var(--wood-gold)';
+    btnCash.style.background = 'var(--white)'; btnCash.style.color = 'var(--wood-dark)';
+    cardBlock.style.display = 'block';
+    cashBlock.style.display = 'none';
+    btnPagar.textContent = 'Pagar y enviar pedido';
+  } else {
+    btnCash.style.background = 'var(--wood-dark)'; btnCash.style.color = 'var(--wood-gold)';
+    btnCard.style.background = 'var(--white)'; btnCard.style.color = 'var(--wood-dark)';
+    cardBlock.style.display = 'none';
+    cashBlock.style.display = 'block';
+    btnPagar.textContent = 'Confirmar pedido';
+  }
+}
+
+// Simulación de validación/pago — ver nota al inicio del archivo
+function validarTarjetaSimulada(){
+  const num = cardNumberInput.value.replace(/\s/g,'');
+  const exp = cardExpiryInput.value;
+  const cvc = cardCvcInput.value;
+  const name = document.getElementById('cardName').value.trim();
+  if(num.length < 15 || !/^\d{2} \/ \d{2}$/.test(exp) || cvc.length < 3 || !name) return false;
+  return true;
+}
+
+document.getElementById('toOrderStep4').addEventListener('click', async () => {
+  const err = document.getElementById('ostep3Error');
+  if(metodoPagoSeleccionado === 'tarjeta'){
+    if(!validarTarjetaSimulada()){
+      err.style.display = 'block';
+      return;
+    }
+  }
+  err.style.display = 'none';
+
+  const codigo = 'PED-' + Math.random().toString(36).substring(2,7).toUpperCase();
+  const total = getCartTotal();
+
+  const items = Object.values(cart).map(({dish, qty}) => ({
+    num: dish.num, nombre: dish.nombre, qty, precioUnit: dish.precioNum
+  }));
+
+  const pedido = {
+    codigo,
+    items,
+    total,
+    pickupDate: pickupDateSel.value,
+    pickupTime: pickupTimeSel.value,
+    nombre: document.getElementById('ordNombre').value.trim(),
+    telefono: document.getElementById('ordTelefono').value.trim(),
+    notas: document.getElementById('ordNotas').value.trim(),
+    estado: 'pendiente', // pendiente | aceptado | rechazado | listo
+    pago: metodoPagoSeleccionado === 'tarjeta' ? 'pagado_online' : 'efectivo_en_bar',
+    creado: new Date().toISOString()
+  };
+
+  try{
+    await window.storage.set(`pedido:${codigo}`, JSON.stringify(pedido), true);
+    // Mantener un índice de pedidos pendientes para la tablet del bar
+    let indice = [];
+    try{
+      const res = await window.storage.get('pedidos_indice', true);
+      if(res) indice = JSON.parse(res.value);
+    }catch(e){}
+    indice.push(codigo);
+    await window.storage.set('pedidos_indice', JSON.stringify(indice), true);
+  }catch(e){
+    console.error('Error guardando el pedido', e);
+  }
+
+  document.getElementById('orderConfirmCode').textContent = codigo;
+  document.getElementById('orderStatusBox').outerHTML = `<div class="order-status-box pending" id="orderStatusBox">⏳ Pendiente de confirmación del bar</div>`;
+  document.getElementById('orderSummaryBox2').innerHTML = `
+    <div class="summary-row"><span>Recogida</span><strong>${fmtDate(pickupDateSel.value)}, ${pickupTimeSel.value}</strong></div>
+    <div class="summary-row"><span>Nombre</span><strong>${pedido.nombre}</strong></div>
+    <div class="summary-row"><span>Total pagado</span><strong>${total.toFixed(2).replace('.',',')}€</strong></div>
+  `;
+
+  ostep3.classList.remove('active');
+  ostep4.classList.add('active');
+});
+
+document.getElementById('newOrderBtn').addEventListener('click', () => {
+  cart = {};
+  renderCart();
+  document.getElementById('ordNombre').value = '';
+  document.getElementById('ordTelefono').value = '';
+  document.getElementById('ordNotas').value = '';
+  cardNumberInput.value = '';
+  cardExpiryInput.value = '';
+  cardCvcInput.value = '';
+  document.getElementById('cardName').value = '';
+  ostep4.classList.remove('active');
+  ostep1.classList.add('active');
+});
+
+// ============== CONSULTAR ESTADO DE PEDIDO ==============
+const trackBtn = document.getElementById('trackBtn');
+trackBtn.addEventListener('click', async () => {
+  const code = document.getElementById('trackCode').value.trim().toUpperCase();
+  const err = document.getElementById('trackError');
+  const result = document.getElementById('trackResult');
+
+  if(!code){ err.style.display = 'block'; result.innerHTML=''; return; }
+
+  try{
+    const res = await window.storage.get(`pedido:${code}`, true);
+    if(!res){ err.style.display = 'block'; result.innerHTML=''; return; }
+    err.style.display = 'none';
+    const pedido = JSON.parse(res.value);
+
+    const estadoMap = {
+      pendiente: { cls:'pending', texto:'⏳ Pendiente de confirmación del bar' },
+      aceptado: { cls:'accepted', texto:'✓ Aceptado — lo están preparando' },
+      rechazado: { cls:'rejected', texto:'✕ Rechazado por el bar' },
+      listo: { cls:'ready', texto:'🛍️ Listo para recoger' },
+    };
+    const estado = estadoMap[pedido.estado] || estadoMap.pendiente;
+
+    const itemsHtml = pedido.items.map(it =>
+      `<div class="summary-row"><span>${it.qty}× ${it.nombre}</span><strong>${(it.precioUnit*it.qty).toFixed(2).replace('.',',')}€</strong></div>`
+    ).join('');
+
+    result.innerHTML = `
+      <div class="order-status-box ${estado.cls}">${estado.texto}</div>
+      <div class="summary-box" style="text-align:left;margin-top:14px;">
+        <div class="summary-row"><span>Recogida</span><strong>${fmtDate(pedido.pickupDate)}, ${pedido.pickupTime}</strong></div>
+        ${itemsHtml}
+        <div class="summary-row"><span>Total</span><strong>${pedido.total.toFixed(2).replace('.',',')}€</strong></div>
+      </div>
+    `;
+  }catch(e){
+    err.style.display = 'block';
+    result.innerHTML = '';
+  }
+});
+
+</script>
+</body>
+</html>
